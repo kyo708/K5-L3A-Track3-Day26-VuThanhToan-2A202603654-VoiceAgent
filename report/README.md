@@ -2,7 +2,8 @@
 
 ## Người nộp
 
-- Họ tên và MSSV theo tên repo — Vu Thanh Toan, 2A202603654
+- Họ tên — Vũ Thanh Toàn
+- MSSV — 2A202603654
 - Lớp — L3A
 - Hình thức — Cá nhân
 - Domain — Trợ lý Git cơ bản cho sinh viên mới làm bài nhóm

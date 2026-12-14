@@ -1,34 +1,71 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# FAQ Git cơ bản
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Hướng dẫn thao tác Git cho sinh viên mới làm bài nhóm. Nguồn chính thức: [Git Tutorial](https://git-scm.com/docs/gittutorial), [Everyday Git](https://git-scm.com/docs/giteveryday) và [Git Reference](https://git-scm.com/docs).
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Khởi tạo kho Git với git init?
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+Chạy `git init` trong thư mục dự án để tạo kho Git cục bộ. Git tạo thư mục `.git` để lưu thông tin quản lý phiên bản.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Sao chép kho Git với git clone?
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+Để lấy nguyên repo về máy, chạy `git clone <URL>`. Git tạo thư mục làm việc và thường đặt tên remote nguồn là `origin`.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Xem trạng thái tệp với git status?
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+Để kiểm tra tệp nào đang đổi, chạy `git status`. Lệnh liệt kê nhánh hiện tại, các thay đổi đã stage, thay đổi chưa stage và tệp chưa được theo dõi.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Đưa thay đổi vào staging với git add?
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+Chạy `git add <tệp>` sau khi sửa xong để đưa nội dung hiện tại vào staging, tức vùng chờ của commit tiếp theo. Nếu sửa tệp sau khi add, chạy lại lệnh để cập nhật bản đã stage.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Ghi phiên bản với git commit?
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+Chạy `git commit -m "Mô tả thay đổi"` để ghi nội dung đã stage vào lịch sử với một thông điệp mô tả.
+
+## So sánh nội dung thay đổi với git diff?
+
+Dùng `git diff` để coi phần khác nhau giữa tệp đang sửa và bản trong vùng stage. Dùng `git diff --staged` để so sánh phần đã stage với commit hiện tại.
+
+## Xem lịch sử phiên bản với git log?
+
+Chạy `git log` để coi các commit cũ. Dùng `git log --oneline` nếu muốn xem gọn mỗi dòng một commit.
+
+## Tạo nhánh mới và chuyển nhánh với git switch?
+
+Ví dụ đang ở `main` và muốn tạo rồi nhảy qua nhánh `feature`, chạy `git switch -c feature`. Dùng `git switch <nhánh>` để chuyển sang nhánh đã tồn tại.
+
+## Liệt kê các nhánh với git branch?
+
+`git branch` liệt kê nhánh cục bộ và đánh dấu nhánh hiện tại bằng dấu sao. Dùng `git branch -a` để xem cả nhánh theo dõi remote.
+
+## Gộp nhánh với git merge?
+
+Để nhập thay đổi từ `feature` vào `main`, chuyển sang `main` rồi chạy `git merge feature`. Lệnh đưa thay đổi của nhánh nguồn vào nhánh bạn đang đứng.
+
+## Xử lý xung đột khi gộp nhánh?
+
+Nếu gộp bị conflict, mở các file có xung đột, chọn nội dung cần giữ và xóa các dấu đánh dấu xung đột. Chạy `git add` cho từng tệp đã xử lý, rồi `git merge --continue` để hoàn tất.
+
+## Tải cập nhật từ xa với git fetch?
+
+Chạy `git fetch origin` để tải dữ liệu và cập nhật các nhánh theo dõi remote. Nhánh đang làm việc vẫn ở commit cũ cho tới khi bạn tích hợp thay đổi.
+
+## Kéo và tích hợp cập nhật với git pull?
+
+`git pull` tải cập nhật rồi tích hợp vào nhánh hiện tại. Cách tích hợp phụ thuộc tùy chọn và cấu hình, chẳng hạn chỉ cho phép fast-forward, merge hoặc rebase.
+
+## Đẩy nhánh lên kho từ xa với git push?
+
+Lần đầu gửi branch lên `origin` và cần đặt upstream, chạy `git push -u origin <nhánh>`. Sau khi thiết lập, trên nhánh đó thường có thể dùng `git push`.
+
+## Bỏ qua tệp chưa theo dõi bằng gitignore?
+
+Thêm mẫu tên file hoặc thư mục vào `.gitignore` để Git lờ đi file mới chưa được theo dõi. Tệp đã được Git theo dõi vẫn tiếp tục được theo dõi.
+
+## Cất tạm thay đổi chưa commit với git stash?
+
+Chạy `git stash push` để cất tạm các thay đổi ở tệp được theo dõi. Sau đó dùng `git stash pop` để áp dụng lại thay đổi. Thêm `-u` vào lệnh push nếu muốn cất cả tệp chưa được theo dõi.
+
+## Hoàn tác commit đã chia sẻ bằng git revert?
+
+Chạy `git revert <mã-commit>` để tạo commit mới đảo ngược thay đổi của commit được chỉ định. Lịch sử giữ cả commit gốc và commit hoàn tác.

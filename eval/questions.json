@@ -1,12 +1,90 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "Thư mục code có sẵn, bắt đầu quản lý với init sao nhỉ?",
+    "expect": "Khởi tạo kho Git với git init?"
+  },
+  {
+    "question": "Muốn lấy nguyên repo về laptop bằng clone thì gõ gì?",
+    "expect": "Sao chép kho Git với git clone?"
+  },
+  {
+    "question": "kiem tra tep nao dang doi bang status",
+    "expect": "Xem trạng thái tệp với git status?"
+  },
+  {
+    "question": "Em sửa xong một file, add vào vùng chờ kiểu gì?",
+    "expect": "Đưa thay đổi vào staging với git add?"
+  },
+  {
+    "question": "Chốt nội dung đã stage và gắn lời mô tả bằng lệnh nào?",
+    "expect": "Ghi phiên bản với git commit?"
+  },
+  {
+    "question": "Coi phần khác nhau chưa đưa lên stage bằng diff sao ta?",
+    "expect": "So sánh nội dung thay đổi với git diff?"
+  },
+  {
+    "question": "Muốn coi các commit cũ gọn mỗi dòng một cái thì dùng gì?",
+    "expect": "Xem lịch sử phiên bản với git log?"
+  },
+  {
+    "question": "Đang ở main, muốn tạo rồi nhảy qua nhánh feature thì sao?",
+    "expect": "Tạo nhánh mới và chuyển nhánh với git switch?"
+  },
+  {
+    "question": "Liet ke ca nhanh local lan nhanh theo doi remote",
+    "expect": "Liệt kê các nhánh với git branch?"
+  },
+  {
+    "question": "Muốn nhập thay đổi từ feature vào main bằng merge thì đứng ở đâu?",
+    "expect": "Gộp nhánh với git merge?"
+  },
+  {
+    "question": "Gộp bị conflict, sửa file xong thì làm gì tiếp?",
+    "expect": "Xử lý xung đột khi gộp nhánh?"
+  },
+  {
+    "question": "Lấy dữ liệu mới từ origin mà vẫn giữ nguyên nhánh đang làm bằng gì?",
+    "expect": "Tải cập nhật từ xa với git fetch?"
+  },
+  {
+    "question": "Một lệnh vừa tải bản mới vừa tích hợp vào nhánh mình là gì?",
+    "expect": "Kéo và tích hợp cập nhật với git pull?"
+  },
+  {
+    "question": "Lần đầu gửi branch lên origin và đặt upstream thì gõ sao?",
+    "expect": "Đẩy nhánh lên kho từ xa với git push?"
+  },
+  {
+    "question": "Muốn Git lờ đi mấy file mới thì chỉnh gitignore thế nào?",
+    "expect": "Bỏ qua tệp chưa theo dõi bằng gitignore?"
+  },
+  {
+    "question": "Dang sua do, cat tam bang stash roi lay lai sao?",
+    "expect": "Cất tạm thay đổi chưa commit với git stash?"
+  },
+  {
+    "question": "Lỡ đưa commit sai lên cho cả nhóm, tạo commit đảo ngược bằng gì?",
+    "expect": "Hoàn tác commit đã chia sẻ bằng git revert?"
+  },
+  {
+    "question": "Ngày mai Đà Nẵng có mưa lớn không?",
+    "expect": null
+  },
+  {
+    "question": "Quán nào gần đây bán bún bò ngon?",
+    "expect": null
+  },
+  {
+    "question": "Tỉ giá euro sang đồng Việt Nam hôm nay bao nhiêu?",
+    "expect": null
+  },
+  {
+    "question": "Tài khoản GitHub của mình còn bao nhiêu phút Actions?",
+    "expect": null
+  },
+  {
+    "question": "Git có cấp lại mật khẩu tài khoản GitHub giúp mình không?",
+    "expect": null
+  }
 ]

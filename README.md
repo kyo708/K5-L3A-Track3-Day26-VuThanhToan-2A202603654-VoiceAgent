@@ -24,6 +24,10 @@ Xây dựng một **voice agent hỏi đáp bằng tiếng Việt** chạy thờ
 Framework: [Pipecat](https://github.com/pipecat-ai/pipecat) (mã nguồn mở, Python). Lý do chọn và
 so sánh với các lựa chọn khác: [`docs/01-framework-choice.md`](docs/01-framework-choice.md).
 
+Bản lab này là **Trợ lý Git cơ bản** cho sinh viên làm bài nhóm. Agent tra cứu
+[`knowledge/faq.md`](knowledge/faq.md) để hướng dẫn quản lý phiên bản, thao tác nhánh và đồng bộ
+kho mã nguồn. Câu hỏi về dữ liệu tài khoản GitHub nằm ngoài phạm vi của FAQ.
+
 ### Bức tranh tổng thể
 
 ```mermaid
@@ -117,7 +121,8 @@ voice-agent run
 ```
 
 Mở <http://localhost:7860/client>, bấm **Connect**, cho phép micro và nói thử:
-*"Voice agent là gì?"*, *"Làm sao để giảm độ trễ?"*, *"Giá vàng hôm nay bao nhiêu?"*.
+*"Em muốn xem lịch sử commit gọn mỗi dòng một cái"*, *"Muốn cất tạm thay đổi đang sửa dở thì sao?"*
+và *"Ngày mai Đà Nẵng có mưa lớn không?"*.
 
 Transcript mỗi phiên được ghi tại `logs/transcript-<session>.jsonl`. Log terminal in
 `TTFB` của STT/LLM/TTS — dùng để điền bảng latency.
@@ -125,7 +130,7 @@ Transcript mỗi phiên được ghi tại `logs/transcript-<session>.jsonl`. Lo
 Lệnh offline hữu ích (không cần mic, không gọi API):
 
 ```bash
-voice-agent ask "độ trễ là gì"     # xem tool search_knowledge trả gì
+voice-agent ask "xem lich su commit"  # xem tool search_knowledge trả gì
 voice-agent eval                   # retrieval accuracy trên eval/questions.json
 ```
 
